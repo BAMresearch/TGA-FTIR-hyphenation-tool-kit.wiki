@@ -1,25 +1,25 @@
 The `TG_IR` class is the core of this project, that unites all the necessary funcionality.
-_A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
+_Showcases are provided as Template_Notebooks._
 
 # Index
-1. [Initialization](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#1-initialization)
-2. [Instance variables](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#2-instance-variables)
-3. [Methods](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#3-methods)
-4. [Advanced functions](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#4-functions-that-handle-multiple-instances)
+1. [Initialization](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#1-initialization)
+2. [Instance variables](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#2-instance-variables)
+3. [Methods](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#3-methods)
+4. [Advanced functions](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#4-functions-that-handle-multiple-instances)
 
 ***
 # 1. Initialization
 TG_IR(name, mode = 'construct', alias = 'load', profile = 'Otto', **kwargs)
-Initializes object with either TG or IR data or both.  The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
+Initializes object with either TG or IR data or both.  The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [adaption](https://github.com/BAMresearch/TG_IR/wiki/Adaptation).
 
 **Parameters:**
 > + **name: str**. Unique root name of measurement. 
 
 > Optional:
-> + **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file. Is complementary to [TG_IR.save](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irsave)(how = 'pickle').
+> + **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file. Is complementary to [TG_IR.save](https://github.com/BAMresearch/TG_IR/wiki/class-TG_IR#36-tg_irsave)(how = 'pickle').
 > + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
-> + **profile: str**. Default 'Otto'. Defines the way to read TGA-Data from raw data. For further explanation visit [adaption](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/Adaption). 
-> + ****kwargs**. Arguments to pass on to [TG_IR.dry_weight()](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#33-tg_irdry_weight), that is being called during initialization.
+> + **profile: str**. Default 'Otto'. Defines the way to read TGA-Data from raw data. For further explanation visit [adaption](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Adaptation). 
+> + ****kwargs**. Arguments to pass on to [TG_IR.dry_weight()](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#33-tg_irdry_weight), that is being called during initialization.
 
 # 2. Instance variables
 
@@ -51,12 +51,12 @@ Contains information on the sample as well as characteristic masses or total rel
 > Calibration data:
  + **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
  + **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
-For more information visit the page on [calibration](https://github.com/LeonSaal/TG_IR/wiki/Calibration)
+For more information visit the page on [calibration](https://github.com/BAMresearch/TG_IR/wiki/Calibration)
 
 ***
 # 3. Methods
 ### 3.1 TG_IR.corr
-Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
+Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/BAMresearch/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
 > + **reference: str**
 
 > For TG data:
@@ -147,7 +147,7 @@ Different plotting options for TG, IR or combined data.
 
 ***
 ### 3.5 TG_IR.fit
-Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
+Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/BAMresearch/TG_IR/wiki/Deconvolution).
 
 `TG_IR.fit(self, reference, T_max = None, T_max_tol = 50, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)`
 
@@ -161,7 +161,7 @@ Perform deconvolution of IR data. For more information visit page on [deconvolut
 > + **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values in molar amounts, where calibration is required.
 > + **save: boolean**. Default True. Save results of fit in subdirectory of directory defined in `settings.ini` section [paths] under _dir_fitting_.
-> + **presets: dict**. Default None. Presets for deconvolution of gases. If None, presets are loaded from 'Fitting_parameter.xlsx' (see [Deconvolution](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/Deconvolution))
+> + **presets: dict**. Default None. Presets for deconvolution of gases. If None, presets are loaded from 'Fitting_parameter.xlsx' (see [Deconvolution](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Deconvolution))
 >  **predef_tol: 0 < float < 1**. Default 0.01. If groups are predefined from deconvolution results of other gases, this sets the tolerance in which they can deviate during deconvolution. E.g. if predef_tol = 0.01, the parameter can vary within 0.99 and 1.01 times the reference value.
 
 ***
@@ -173,7 +173,7 @@ Save content of object as serialized pickle file or in an excel spreadsheet. Eit
 
 **Parameters:**
 > Optional:
-> + **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#initialization). If 'excel', data is saved in an excel spreadsheet.
+> + **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/BAMresearch/TG_IR/wiki/class-TG_IR#1-initialization). If 'excel', data is saved in an excel spreadsheet.
 > + **overwrite: boolean**. Default False. Overwrite data in `Samplelog.xlsx` with information from TG_IR.info.
 
 ***
@@ -240,7 +240,7 @@ Perform .fit operation on several objects and calculating statistical values for
 > + **plot: boolean**. Default True. Show plot of deconvolution result.
 > + **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values in molar amounts, where calibration is required.
-> + **presets: dict**. Default None. Presets for deconvolution of gases. If None, presets are loaded from 'Fitting_parameter.xlsx' (see [Deconvolution](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/Deconvolution))
+> + **presets: dict**. Default None. Presets for deconvolution of gases. If None, presets are loaded from 'Fitting_parameter.xlsx' (see [Deconvolution](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Deconvolution))
 >  **predef_tol: 0 < float < 1**. Default 0.01. If groups are predefined from deconvolution results of other gases, this sets the tolerance in which they can deviate during deconvolution. E.g. if predef_tol = 0.01, the parameter can vary within 0.99 and 1.01 times the reference value.
 
 ***
