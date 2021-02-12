@@ -199,16 +199,17 @@ Get tabular overview of objects in list.
 `overview(objs)`
 
 **Parameters:**
-> **objs: list of TG_IR instances**. List to get contents from.
+> + **objs: list of TG_IR instances**. List to get contents from.
 
 ***
 ## 4.2 plots
 Overlay plots of different objects.
 
-`plots(TG_IR, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None, None], xlim = [None, None], gas = None, save = False, `
+`plots(objs, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None, None], xlim = [None, None], gas = None, save = False, `
 `legend = True, reference_mass = 'reference_mass')`
 
 **Parameters:**    
+> + **objs: list of TG_IR instances**. Objects to plot.
 > + **plot: {'TG', 'DTG', 'IR', 'heat_flow'}**. Plot to show.
 
 > Optional:
@@ -231,7 +232,7 @@ Perform .fit operation on several objects and calculating statistical values for
 
 
 **Parameters:** 
-> **objs: list of TG_IR instances**. Objects to perform fitting on.
+> + **objs: list of TG_IR instances**. Objects to perform fitting on.
 > + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 > Optional:
@@ -250,7 +251,7 @@ Testing robustness of fitting procedure by varying the fitting parameters center
 `robustness(objs, reference, T_max = None, save = True, var_T = 10, var_rel = 0.3, ylim = [0, None], **kwargs)`
 
 **Parameters:**
-> **objs: list of TG_IR instances**.
+> + **objs: list of TG_IR instances**.
 > + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 > Optional:
