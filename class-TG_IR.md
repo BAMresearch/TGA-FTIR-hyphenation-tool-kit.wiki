@@ -1,5 +1,5 @@
 The `TG_IR` class is the core of this project, that unites all the necessary funcionality.
-_Showcases are provided as Template_Notebooks._
+_Showcases are provided as Template_Notebooks in the folder of the same name._
 
 # Index
 1. [Initialization](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#1-initialization)
