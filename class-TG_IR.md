@@ -73,7 +73,7 @@ Corrects raw data with data from reference measurement. For more information vis
 > + **mmol_'gas': float** for each gas in IR Data
 > + **mmol_'element': float** for each element in gases in IR data
 
-`TG_IR.corr(self, reference = 'load', how_dry = 'H2O', plot = False, ref_mass = 'dry_mass', xlim = [None,None], ylim = [None,None])`
+`TG_IR.corr(reference = 'load', how_dry = 'H2O', plot = False, ref_mass = 'dry_mass', xlim = [None,None], ylim = [None,None])`
 
 **Parameters:**
 > + **reference: str**. Default 'load'  Unique root name of reference measurement. If default, tries to read reference from `Samplelog.xlsx`. 
@@ -91,7 +91,7 @@ Corrects raw data with data from reference measurement. For more information vis
 ### 3.2 TG_IR.get_value
 Get values from TG_IR.tga at certain points.
 
-`TG_IR.get_value(self,*values, which='sample_mass', at='sample_temp')`
+`TG_IR.get_value(*values, which='sample_mass', at='sample_temp')`
 
 
 **Parameters:**
@@ -112,7 +112,7 @@ Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded 
 > + **ml_'step': float**. Mass loss for each step of the measurement, e.g. drying step and different method gases.
 > + **rel_ml_'step': float**. Relative mass loss for each step of the measurement, e.g. drying step and different method gases. See description of parameter 'ref_mass'.
 
-`TG_IR.dry_weight(self,how_dry='H2O',plot=False,ref_mass='dry_mass',save=False,xlim=[None,None],ylim=[None,None])`
+`TG_IR.dry_weight(how_dry='H2O', plot=False, ref_mass='dry_mass', save=False, xlim=[None,None], ylim=[None,None])`
 
 **Parameters:**
 > Optional:
@@ -129,7 +129,7 @@ Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded 
 ### 3.4 TG_IR.plot
 Different plotting options for TG, IR or combined data. 
 
-`TG_IR.plot(self, which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])`
+`TG_IR.plot(which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])`
 
 **Parameters:**
 > + **which: {'TG', 'IR', 'DIR', 'cumsum', 'heat_flow', 'IR_to_DTG'}**. Plot to show. 'TG' for TG data, 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
@@ -149,7 +149,7 @@ Different plotting options for TG, IR or combined data.
 ### 3.5 TG_IR.fit
 Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/BAMresearch/TG_IR/wiki/Deconvolution).
 
-`TG_IR.fit(self, reference, T_max = None, T_max_tol = 50, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)`
+`TG_IR.fit(reference, T_max = None, T_max_tol = 50, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)`
 
 **Parameters:**
 > + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
@@ -168,7 +168,7 @@ Perform deconvolution of IR data. For more information visit page on [deconvolut
 ### 3.6 TG_IR.save
 Save content of object as serialized pickle file or in an excel spreadsheet. Either way, TG_IR.info is written in `Samplelog.xlsx`. 
 
-`TG_IR.save(self, how = 'pickle', overwrite = False)`
+`TG_IR.save(how = 'pickle', overwrite = False)`
 
 
 **Parameters:**
