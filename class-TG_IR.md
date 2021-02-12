@@ -129,20 +129,20 @@ Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded 
 ### 3.4 TG_IR.plot
 Different plotting options for TG, IR or combined data. 
 
-`TG_IR.plot(which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])`
+`TG_IR.plot(plot, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])`
 
 **Parameters:**
-> + **which: {'TG', 'IR', 'DIR', 'cumsum', 'heat_flow', 'IR_to_DTG'}**. Plot to show. 'TG' for TG data, 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
+> + **plot: {'TG', 'IR', 'DIR', 'cumsum', 'heat_flow', 'IR_to_DTG'}**. Plot to show. 'TG' for TG data, 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
 
 > Optional:
 > + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
 > + **x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
-> + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
+> + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If plot = 'IR', calibration is required.
 > + **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
 > + **legend: boolean**. Default True. Show legend.
-> Only if which in ['TG', 'heatflow']
+> Only if plot is 'TG' or 'heatflow'
 > + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
-> Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
+> Only if plot is 'IR', 'DIR', 'cumsum' or 'IR_to_DTG'
 > + **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
 
 ***
