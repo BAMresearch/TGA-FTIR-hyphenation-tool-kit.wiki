@@ -194,7 +194,7 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 ***
 # 4. Functions that handle multiple instances
 ## 4.1 overview
-Get tabular overview of objects in list.
+Get tabular overview of initialized TG_IR objects in list.
 
 `overview(objs)`
 
