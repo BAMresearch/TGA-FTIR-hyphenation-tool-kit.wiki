@@ -186,10 +186,12 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 > + **mode: {'load', 'recalibrate'}**. Default 'load'. Tries to load calibration data located under _'dir_calibration'_ in the `settings.ini`. If none is found, you should 'recalibrate' and follow the instructions.
 > + **plot: {boolean,'residual'}**. Default False. If True and mode = 'load', show calibration straights. If mode = 'recalibrate', show integration limits. If 'residual', show straights and residual plots. 
 > If mode = 'recalibrate':
-> + **method: {'max', 'co_oxi', 'iter'}**. Default 'max'. Method to use for calibration. 
+> + **method: {'max', 'co_oxi', 'co_oxi_iter', 'iter', 'mlr'}**. Default 'max'. Method to use for calibration. 
 >   + 'max': Assumes, that each of the supplied gases accounts solely for the mass loss of one decomposition step. Parallel release of other gases as well as side reactions are not considered.
 >   + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide.
->   + 'iter': Accomdates for the parallel release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
+>   + 'co_oxi_iter': Assumes, that carbon monoxide is partly oxidized to carbon dioxide. Further simultanious released CO and CO2 is iterative corrected.
+>   + 'iter': Accomdates for the simultanious release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
+>   + 'mlr': A multi linear regression is performed. The outcome is similiar to 'iter', but intercepts are 0 and negative areas of the gases are not taken into account.
 
 ***
 # 4. Functions that handle multiple instances
