@@ -188,10 +188,10 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 > If mode = 'recalibrate':
 > + **method: {'max', 'co_oxi', 'co_oxi_iter', 'iter', 'mlr'}**. Default 'max'. Method to use for calibration. 
 >   + 'max': Assumes, that each of the supplied gases accounts solely for the mass loss of one decomposition step. Parallel release of other gases as well as side reactions are not considered.
->   + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide.
->   + 'co_oxi_iter': Assumes, that carbon monoxide is partly oxidized to carbon dioxide. Further simultanious released CO and CO2 is iterative corrected.
+>   + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide. Simultaneous release of CO during CO2 step of calcium oxalate monohydrate is not adressed.
+>   + 'co_oxi_iter': Assumes, that carbon monoxide is partly oxidized to carbon dioxide. Further, simultanious released CO and CO2 is iterative corrected.
 >   + 'iter': Accomdates for the simultanious release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
->   + 'mlr': A multi linear regression is performed. The outcome is similiar to 'iter', but intercepts are 0 and negative areas of the gases are not taken into account.
+>   + 'mlr': A multi linear regression is performed. In a first step, intercepts are 0 and negative areas of the gases are not taken into account. In a second step, calibration data in cali.xlsx is recalculated, resulting in up to three times more data points in the calibration plots before performing the linear regression. Use of this method is not recommended!
 
 ***
 # 4. Functions that handle multiple instances
