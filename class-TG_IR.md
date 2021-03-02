@@ -140,8 +140,10 @@ Different plotting options for TG, IR or combined data.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If plot = 'IR', calibration is required.
 > + **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
 > + **legend: boolean**. Default True. Show legend.
+
 > Only if plot is 'TG' or 'heatflow'
 > + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
+
 > Only if plot is 'IR', 'DIR', 'cumsum' or 'IR_to_DTG'
 > + **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
 
