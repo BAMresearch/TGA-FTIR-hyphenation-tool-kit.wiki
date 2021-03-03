@@ -129,7 +129,7 @@ Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded 
 ### 3.4 TG_IR.plot
 Different plotting options for TG, IR or combined data. 
 
-`TG_IR.plot(plot, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])`
+`TG_IR.plot(plot, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = 'auto', xlim = [None,None], legend = False, gases = [])`
 
 **Parameters:**
 > + **plot: {'TG', 'IR', 'DIR', 'cumsum', 'heat_flow', 'IR_to_DTG'}**. Plot to show. 'TG' for TG data, 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
@@ -138,11 +138,11 @@ Different plotting options for TG, IR or combined data.
 > + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
 > + **x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If plot = 'IR', calibration is required.
-> + **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
+> + **xlim: array-like**. Default [None, None]. Set limits of x-axis. None leaves limit unchanged.
 > + **legend: boolean**. Default True. Show legend.
 
 > Only if plot is 'TG' or 'heatflow'
-> + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
+> + **ylim: 'auto' or array-like**. Default 'auto'. Set limits of primary y-axis according to the range of x-axis based on xlim. [None,None] leaves limit unchanged or can be set to discrete min and max values.
 
 > Only if plot is 'IR', 'DIR', 'cumsum' or 'IR_to_DTG'
 > + **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
@@ -209,7 +209,7 @@ Get tabular overview of initialized TG_IR objects in list.
 ## 4.2 plots
 Overlay plots of different objects.
 
-`plots(objs, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None, None], xlim = [None, None], gas = None, save = False, `
+`plots(objs, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = 'auto', xlim = [None, None], gas = None, save = False, `
 `legend = True, reference_mass = 'reference_mass')`
 
 **Parameters:**    
@@ -221,7 +221,7 @@ Overlay plots of different objects.
 > + **x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
 > + **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
-> + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
+> + **ylim: 'auto' or array-like**. Default 'auto'. Set limits of primary y-axis according to the range of x-axis based on xlim. [None,None] leaves limit unchanged or can be set to discrete min and max values.
 > + **legend: boolean**. Default True. Show legend.
 > + **reference_mass: {'reference_mass', 'dry_mass', 'initial_mass', 'final_mass'}**. Default 'reference_mass'. See y_axis
 
