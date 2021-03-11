@@ -22,25 +22,24 @@ The first two rows specify the name and released gas of the different entities. 
 
 The other sheets of the file can be used to define individual initial values as well as upper and lower boundaries for center, HWHM and height for each entity. Blank cells are internally filled with the default values supplied in the __settings.ini__ file.
 
-+ The initial values for HWHM and height are defined as a fraction of the upper bounds.
-   > E.g. supplying _HWHM_0: 0.5_ and _HWHM_max: 95_ results in an initial value for HWHM of 0.5 * HWHM_max = 47.5.
-+ Default for _height_max_ is 'max' which represents the maximum value of the relese rate.
++ The initial value for 'height' is defined as a fraction of the maximum value of the relese rate.
 
 + The Boundaries for 'center' are set as an symmetric interval with the width 2 * tol_center around the initial values. 
    > E.g. supplying center_0 = 300, tol_center: 30 results in the interval [center_0 - tol_center, center_0 + tol_center] = [270, 330]
 
++ _0, _min and _max of 'hwhm' are given in absolute °C.
+
 **For all manually supplied parameters, __min_ < __0_ < __max_ must hold!**
 
 
-
 # Fits
-To perform the `.fit` operation on several objects and calculate statistical values for samples of the same type, the `fits()` fuction is used.
+To perform the `TG_IR.fit()` operation on several objects and calculate statistical values for samples of the same type, the `tir.fits()` fuction is used.
 
-the objs-list may contain different samples, as they are sorted internally according to following mask:
+the _objs_-list may contain different samples, as they are sorted internally according to following mask applied to object's 'alias':
 **sample_numbe**r where number has up to three digits. 
 > E.g. calcium-oxalate-monohydrate_01 is recognized as calcium-oxalate-monohydrate with the number 01. 
 
-For all samples in the _objs_ list, the mean and standard deviation (stddev) are calculated for the _center_, _height_, _hwhm_, _area_ and _mmol_ for each group (gaussian function). For the _mmol_per_mg_, _q_, the deviation, _Δq_ (dev), is calculated according to error propagation with Δn = LOD and Δm = mass resolution of thermo balance. For multiple measurements, the mean deviation is used. 
+For all samples in the _objs_-list, the mean and standard deviation (stddev) are calculated for _center_, _height_, _hwhm_, _area_ and _mmol_ for each entity (gaussian function). For the _mmol_per_mg_, _q_, the deviation, _Δq_ (dev), is calculated according to error propagation with Δn = LOD and Δm = mass resolution of thermo balance. For multiple measurements, the mean deviation is used. 
  
 ![image](https://user-images.githubusercontent.com/68274160/105711261-9a72ca00-5f18-11eb-9548-142dfe18dba1.png)
 ![image](https://user-images.githubusercontent.com/68274160/105711166-757e5700-5f18-11eb-89f4-b0f2c7165c85.png)
@@ -52,9 +51,9 @@ _Eq: deviation of molar amount_
 _Eq: mean deviation_
 
 # Robustness
-To test the robustness of the fitting procedure by varying the fitting parameters center, center tolerance, initial height and HWHM as well as maximum HWHM, the `robustness()` funtion is used.
+To test the robustness of the fitting results by varying the fitting parameters center, center tolerance, initial height and HWHM as well as maximum HWHM, the `tir.robustness()` funtion is used.
 
-For each parameter, initial center (_center_0_), center tolerance (_tolerance_center_),  maximum HWHM (_hwhm_max_), initial height (_height_0_) and initial HWHM (_hwhm_0_) it was raised and lowered by the respective variance (_var_T_ for center and tolerance center and maximum HWHM and _var_rel_ for initial height and HWHM relative to maximum height and HWHM). For _center_, the initial center is varied separately for each gaussian function.
+For each parameter, initial center (_center_0_), center tolerance (_tolerance_center_),  maximum HWHM (_hwhm_max_), initial height (_height_0_) and initial HWHM (_hwhm_0_) it was raised and lowered by the respective variance (_var_T_ for center, tolerance center and maximum HWHM by default 10°C; _var_rel_ for initial height and HWHM relative to maximum height and HWHM by default 30%). For _center_, the initial center is varied separately for each gaussian function.
 
 For each obj in objs, this results in 1 + 2 * (4 + N(gaussian functions)) individual fits.
 > 1 [initial fit] + 2 [due to raising and lowering] * (4 [_tolerance_center_, _hwhm_max_, _height_0_, _hwhm_0_] + N(gaussian functions))
