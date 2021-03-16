@@ -79,7 +79,10 @@ Corrects raw data with data from reference measurement. For more information vis
 > + **reference: str**. Default 'load'  Unique root name of reference measurement. If default, tries to read reference from `Samplelog.xlsx`. 
 
 > Optional:
-> + **how_dry: {'H2O', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'H2O', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied. If 'reference_mass' already is set to 'initial_mass' during initialization, how_dry is set to None in corr() automatically.  
+> + **how_dry: {'H2O', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'H2O', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied. If 'reference_mass' already is set to 'initial_mass' during initialization, how_dry is set to None in corr() automatically.
+
+**Attention! If a specific temperature value (float) was supplied to how_dry during initializaion, this has to be supplied to corr() as well!**
+
 > + **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
 >> If True:
 >> Works only for dry mass determination.
