@@ -79,13 +79,13 @@ Corrects raw data with data from reference measurement. For more information vis
 > + **reference: str**. Default 'load'  Unique root name of reference measurement. If default, tries to read reference from `Samplelog.xlsx`. 
 
 > Optional:
-> + **how_dry: {'H2O', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'H2O', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
+> + **how_dry: {'H2O', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'H2O', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied. If 'reference_mass' already is set to 'initial_mass' during initialization, how_dry is set to None in corr() automatically.  
 > + **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
 >> If True:
 >> Works only for dry mass determination.
 >> + **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
 >> + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
-> + **ref_mass: {'initial_mass', 'dry_mass', 'final_mass'}**. default None. Reference mass to calculated the relative mass steps.
+> + **ref_mass: {'initial_mass', 'dry_mass', 'final_mass'}**. default 'dry_mass'. Reference mass to calculated the relative mass steps.
 
 ***
 ### 3.2 TG_IR.get_value
