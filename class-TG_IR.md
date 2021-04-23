@@ -115,7 +115,7 @@ Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded 
 > + **ml_'step': float**. Mass loss for each step of the measurement, e.g. drying step and different method gases.
 > + **rel_ml_'step': float**. Relative mass loss for each step of the measurement, e.g. drying step and different method gases. See description of parameter 'ref_mass'.
 
-`TG_IR.dry_weight(how_dry='H2O', plot=False, ref_mass='dry_mass', save=False, xlim=[None,None], ylim=[None,None])`
+`TG_IR.dry_weight(how_dry='H2O', plot=False, ref_mass='dry_mass', save=False, xlim=[None,None], ylim=[None,None], title=True)`
 
 **Parameters:**
 > Optional:
@@ -127,6 +127,7 @@ Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded 
 > Works only for dry mass determination.
 > + **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
 > + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
+> + **title**. Default True. Show a title line above the graph.
 
 ***
 ### 3.4 TG_IR.plot
@@ -143,6 +144,7 @@ Different plotting options for TG, IR or combined data.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If plot = 'IR', calibration is required.
 > + **xlim: array-like**. Default [None, None]. Set limits of x-axis. None leaves limit unchanged.
 > + **legend: boolean**. Default True. Show legend.
+> + **title**. Default True. Show a title line above the graph.
 
 > Only if plot is 'TG' or 'heatflow'
 > + **ylim: 'auto' or array-like**. Default 'auto'. Set limits of primary y-axis according to the range of x-axis based on xlim. [None,None] leaves limit unchanged or can be set to discrete min and max values.
