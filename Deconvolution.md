@@ -67,3 +67,6 @@ For each of the five parameters, there are now two results for _q_ in addition t
 * stddev: standard deviation for all individual measurement of each sample
 * min: minimum _q_ from all 11 fitting results
 * max: maximum _q_ from all 11 fitting results
+
+The results of the robustness testing are saved as figures and in an Excel file _robustness_in_mmol_per_mg.xlsx_.
+These results can be loaded, individually arranged and summarized by [evaluation functions](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Evaluation).
