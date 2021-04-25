@@ -256,6 +256,7 @@ Perform .fit operation on several objects and calculating statistical values for
 ***
 ## 4.4 robustness
 Testing robustness of fitting procedure by varying the fitting parameters center, center tolerance, initial height and HWHM as well as maximum HWHM.
+Additionally, [evaluation functionalities](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Evaluation) allow for plotting the obtained results.
 
 `robustness(objs, reference, T_max = None, save = True, var_T = 10, var_rel = 0.3, ylim = [0, None], **kwargs)`
 
