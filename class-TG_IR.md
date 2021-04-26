@@ -1,6 +1,8 @@
 The `TG_IR` class is the core of this project, that unites all the necessary funcionality.
 _Showcases are provided as Template_Notebooks in the folder of the same name._
 
+Furthermore, there is some functionality independent of `TG_IR` instances that is describes as [evaluation functionalities](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Evaluation) in a separate Wiki page.
+
 # Index
 1. [Initialization](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#1-initialization)
 2. [Instance variables](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#2-instance-variables)
