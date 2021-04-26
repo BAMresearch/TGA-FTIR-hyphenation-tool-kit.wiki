@@ -16,11 +16,11 @@ There are several references included:
 
 + __gorgulho2008__: Gorgulho, Honória F., João P. Mesquita, Filomena Gonçalves, Manuel Fernando R. Pereira, und José L. Figueiredo. „Characterization of the Surface Chemistry of Carbon Materials by Potentiometric Titrations and Temperature-Programmed Desorption“. Carbon 46, Nr. 12 (2008): 1544–55. doi: [10.1016/j.carbon.2008.06.045](https://doi.org/10.1016/j.carbon.2008.06.045).
 
-+ __li2011__: Li, Na, Xiaoliang Ma, Qingfang Zha, Kyungsoo Kim, Yongsheng Chen, und Chunshan Song. „Maximizing the Number of Oxygen-Containing Functional Groups on Activated Carbon by Using Ammonium Persulfate and Improving the Temperature-Programmed Desorption Characterization of Carbon Surface Chemistry“. Carbon 49, Nr. 15 (2011): 5002–13. doi: [10.1016/j.carbon.2011.07.015](https://doi.org/10.1016/j.carbon.2011.07.015).
++ __li2011a__: Li, Na, Xiaoliang Ma, Qingfang Zha, Kyungsoo Kim, Yongsheng Chen, und Chunshan Song. „Maximizing the Number of Oxygen-Containing Functional Groups on Activated Carbon by Using Ammonium Persulfate and Improving the Temperature-Programmed Desorption Characterization of Carbon Surface Chemistry“. Carbon 49, Nr. 15 (2011): 5002–13. doi: [10.1016/j.carbon.2011.07.015](https://doi.org/10.1016/j.carbon.2011.07.015).
+
++ __li2011b__: Li, Na, Masoud Almarri, Xiao-liang Ma, und Qing-fang Zha. „The Role of Surface Oxygen-Containing Functional Groups in Liquid-Phase Adsorptive Denitrogenation by Activated Carbon“. New Carbon Materials 26, Nr. 6 (1. Dezember 2011): 470–78. https://doi.org/10.1016/S1872-5805(11)60093-0.
 
 + __morales2014__: Morales-Torres, Sergio, Tânia L. S. Silva, Luisa M. Pastrana-Martínez, Ana T. S. C. Brandão, José L. Figueiredo, und Adrián M. T. Silva. „Modification of the Surface Chemistry of Single- and Multi-Walled Carbon Nanotubes by HNO3 and H2SO4 Hydrothermal Oxidation for Application in Direct Contact Membrane Distillation“. Physical Chemistry Chemical Physics 16, Nr. 24 (2014): 12237–50. doi: [10.1039/C4CP00615A](https://doi.org/10.1039/C4CP00615A).
-
-+ na2011
 
 + __samant2004__: Samant, Purnakala V., Filomena Gonçalves, Maria Madalena A. Freitas, Manuel Fernando R. Pereira, und José L. Figueiredo. „Surface Activation of a Polymer Based Carbon“. Carbon, Carbon ’03 Conference, 42, Nr. 7 (2004): 1321–25. doi: [10.1016/j.carbon.2004.01.034](https://doi.org/10.1016/j.carbon.2004.01.034).
 
