@@ -7,7 +7,7 @@ Furthermore, there is some functionality independent of `TG_IR` instances that i
 1. [Initialization](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#1-initialization)
 2. [Instance variables](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#2-instance-variables)
 3. [Methods](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#3-methods)
-4. [Advanced functions](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#4-functions-that-handle-multiple-instances)
+4. [Functions that handle multiple instances](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#4-functions-that-handle-multiple-instances)
 
 ***
 # 1. Initialization
@@ -217,7 +217,7 @@ Get tabular overview of initialized TG_IR objects in list.
 Overlay plots of different objects.
 
 `plots(objs, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = 'auto', xlim = [None, None], gas = None, save = False, `
-`legend = True, reference_mass = 'reference_mass')`
+`legend = True, reference_mass = 'reference_mass', linewidth = 1)`
 
 **Parameters:**    
 > + **objs: list of TG_IR instances**. Objects to plot.
@@ -231,6 +231,7 @@ Overlay plots of different objects.
 > + **ylim: 'auto' or array-like**. Default 'auto'. Set limits of primary y-axis according to the range of x-axis based on xlim. [None,None] leaves limit unchanged or can be set to discrete min and max values.
 > + **legend: boolean**. Default True. Show legend.
 > + **reference_mass: {'reference_mass', 'dry_mass', 'initial_mass', 'final_mass'}**. Default 'reference_mass'. See y_axis
+> + **linewidth: float**. Default 1. Set thickness of graph lines.
 
 > Only if plot = 'IR'
 > + **gas: str**. Default None. Gas to compare.
