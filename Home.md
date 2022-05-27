@@ -10,14 +10,8 @@ Therefore, automated [calibration](https://github.com/BAMresearch/TGA-FTIR-hyphe
 # Setup
 Requires [JupyterLab or Jupyter Notebook](https://jupyter.org/install.html).
 
-Downloaded the code from the repository via "Download ZIP". Unpacking should yield the following folders and files in your working directory:
-+ __TGA_FTIR_tools__ (the actual Python package)
-+ __Templates and example Notebooks__
-+ [Fitting_parameter.xlsx](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Fitting_parameter)
-+ LICENCE
-+ README.md
-+ [TGA_import_profiles.xlsx](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Adaptation)
-+ [settings.ini](https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit/wiki/Settings)
+Install package with pip:
+`pip install git+https://github.com/BAMresearch/TGA-FTIR-hyphenation-tool-kit.git`
 
 Copy a Jupyter Notebook from the folder _Templates and example Notebooks_ into the working directory and run this with Jupyter.
 
